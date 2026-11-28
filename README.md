@@ -28,3 +28,10 @@ Pruebas: `mvn test`. Los siete casos de integración usan H2 en memoria y no mod
 Sube el contenido de esta carpeta a tu repositorio backend, con pom.xml, src, Dockerfile, compose.yaml y .env.example. No publiques .env, claves locales ni target. El JWT dura una hora; para renovar el acceso se inicia sesión nuevamente.
 
 El frontend es independiente. Las órdenes son Pendiente y no representan pagos cobrados. Consulta docs/API.md y docs/INTEGRACION.md para el contrato y las reglas de negocio.
+
+## Repositorios públicos
+
+- Frontend: https://github.com/ro25-wq/TechStore-frontend
+- Backend: https://github.com/ro25-wq/TechStore-backend
+
+Documentación local actualizada el 28/11/2026; los documentos modificados después de la publicación deben sincronizarse con GitHub.

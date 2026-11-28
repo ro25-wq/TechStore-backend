@@ -9,7 +9,7 @@ Fecha: 24 de noviembre de 2026.
 | npm test | 16 de 16 pruebas correctas en Chrome Headless |
 | mvn test | 7 pruebas de integración; 0 fallos, 0 errores, 0 omitidas |
 | MySQL y Swagger | Evidencia histórica de Docker y consultas 200, 401, 403, 404 y 409 en Anexo 2 |
-| Repositorios públicos | Pendientes de crear; perfil de Rosa Medina: https://github.com/ro25-wq |
+| Repositorios públicos | Publicados el 28/11/2026: [frontend](https://github.com/ro25-wq/TechStore-frontend) y [backend](https://github.com/ro25-wq/TechStore-backend) |
 
 Cobertura frontend: instrucciones 60,75 %, ramas 43,57 %, funciones 75,25 % y líneas 64,83 % del código instrumentado. No se declara cobertura total del sistema.
 
