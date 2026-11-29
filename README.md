@@ -21,7 +21,7 @@ Detener conservando datos: `docker compose down`. No añadas -v si necesitas con
 
 Instala JDK 17, Maven 3.9 y MySQL. Configura DB_URL, DB_USER, DB_PASSWORD, JWT_SECRET y, si corresponde, SEED_DATA y DEMO_PASSWORD como variables de entorno. Ejecuta `mvn spring-boot:run`. Maven no carga .env automáticamente. FRONTEND_URL es http://localhost:5173 por defecto.
 
-Pruebas: `mvn test`. Los siete casos de integración usan H2 en memoria y no modifican MySQL. El 24/11/2026 finalizaron sin fallos ni errores.
+Pruebas: `mvn test`. Los ocho casos de integración usan H2 en memoria y no modifican MySQL. El 29/11/2026 finalizaron sin fallos ni errores.
 
 ## Publicar el código
 
@@ -35,3 +35,8 @@ El frontend es independiente. Las órdenes son Pendiente y no representan pagos 
 - Backend: https://github.com/ro25-wq/TechStore-backend
 
 Documentación local actualizada el 28/11/2026; los documentos modificados después de la publicación deben sincronizarse con GitHub.
+
+## Revisión integrada 3.3
+
+Mis compras está disponible para clientes. Dashboard incluye gráficos Chart.js para administradores. La compra tiene confirmación con confeti y recuperación del formulario ante fallo; revisar historial antes de reenviar.
+Pruebas del 29/11/2026: 50 frontend y 8 backend correctas. Esta copia local incorpora cambios posteriores a la publicación previa en GitHub y debe sincronizarse. El contrato REST mantiene 17 operaciones.
