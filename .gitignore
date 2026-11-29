@@ -1,8 +1,5 @@
-node_modules/
-dist/
-backend/target/
+target/
 .env
 *.log
-.tools/
-coverage/
-.karma-build/
+.idea/
+.vscode/
