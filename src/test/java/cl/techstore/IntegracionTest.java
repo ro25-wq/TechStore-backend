@@ -1,9 +1,14 @@
 package cl.techstore;
 import org.junit.jupiter.api.*; import org.springframework.beans.factory.annotation.Autowired; import org.springframework.boot.test.context.SpringBootTest; import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc; import org.springframework.test.web.servlet.MockMvc; import com.fasterxml.jackson.databind.ObjectMapper; import java.math.BigDecimal; import java.util.*;
+import java.time.Instant;
+import org.springframework.security.oauth2.jwt.*;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*; import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*; import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest(properties={"spring.datasource.url=jdbc:h2:mem:techstore;MODE=MySQL;DB_CLOSE_DELAY=-1","spring.datasource.username=sa","spring.datasource.password=","spring.jpa.hibernate.ddl-auto=create-drop","app.jwt.secret=pruebas-techstore-clave-jwt-minimo-32-bytes","app.seed=false"})
 @AutoConfigureMockMvc class IntegracionTest {
 @Autowired MockMvc mvc; @Autowired ObjectMapper json; @Autowired UsuarioService users; @Autowired ProductoRepository products; @Autowired OrdenRepository orders; @Autowired CategoriaRepository categorias;
+@Autowired JwtEncoder encoder;
+@Autowired JwtDecoder decoder;
 String cliente,vendedor,admin,otro; Producto p;
 @BeforeEach void preparar() throws Exception {
 orders.deleteAll(); products.deleteAll(); users.repositorio().deleteAll();
@@ -49,5 +54,38 @@ mvc.perform(delete("/api/v1/productos/"+id).header("Authorization","Bearer "+adm
 mvc.perform(get("/api/v1/productos/"+id)).andExpect(status().isNotFound());
 }
 @Test void jwtAlteradoRechazado()throws Exception{mvc.perform(get("/api/v1/usuarios").header("Authorization","Bearer "+admin+"x")).andExpect(status().isUnauthorized());}
+@Test void jwtVencidoRequiereReautenticacionYConservaPermisos() throws Exception {
+    var cuentas = Map.of("1", "cliente", "2", "vendedor", "3", "administrador");
+    for (var cuenta : cuentas.entrySet()) {
+        String run = cuenta.getKey();
+        String rol = cuenta.getValue();
+        Instant ahora = Instant.now();
+        var claims = JwtClaimsSet.builder().issuer("techstore").subject(run).claim("rol", rol)
+            .issuedAt(ahora.minusSeconds(7200)).expiresAt(ahora.minusSeconds(3600)).build();
+        var header = JwsHeader.with(MacAlgorithm.HS256).build();
+        String vencido = encoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
+        mvc.perform(get("/api/v1/auth/me").header("Authorization", "Bearer " + vencido))
+            .andExpect(status().isUnauthorized());
+
+        var credenciales = Map.of("correo", run + "@gmail.com", "password", "Pruebas2026!");
+        var respuesta = mvc.perform(post("/api/v1/auth/login").contentType("application/json")
+            .content(json.writeValueAsString(credenciales)))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.usuario.tipoUsuario").value(rol))
+            .andReturn();
+        String nuevo = json.readTree(respuesta.getResponse().getContentAsString()).get("token").asText();
+        assertNotEquals(vencido, nuevo);
+        var jwt = decoder.decode(nuevo);
+        assertEquals(run, jwt.getSubject());
+        assertEquals(rol, jwt.getClaimAsString("rol"));
+        assertEquals(jwt.getIssuedAt().plusSeconds(3600), jwt.getExpiresAt());
+
+        String bearer = "Bearer " + nuevo;
+        mvc.perform(get("/api/v1/auth/me").header("Authorization", bearer)).andExpect(status().isOk());
+        mvc.perform(get("/api/v1/ordenes").header("Authorization", bearer))
+            .andExpect(status().is(rol.equals("cliente") ? 403 : 200));
+        mvc.perform(get("/api/v1/usuarios").header("Authorization", bearer))
+            .andExpect(status().is(rol.equals("administrador") ? 200 : 403));
+    }
+}
 @Test void swaggerDisponible()throws Exception{mvc.perform(get("/v3/api-docs")).andExpect(status().isOk()).andExpect(jsonPath("$.info.title").value("TechStore API"));}
 }
