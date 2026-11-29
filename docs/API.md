@@ -65,3 +65,7 @@ El servidor toma al propietario del JWT, reemplaza el correo de la orden por el 
 - 409: correo, RUN o código duplicado, stock insuficiente o eliminación de registros relacionados.
 
 Los errores de negocio contienen `message`. Spring Security puede devolver un 401 o 403 sin cuerpo JSON; el frontend muestra un mensaje según el código HTTP. Un producto utilizado por una orden conserva la relación histórica y su eliminación puede devolver 409.
+
+## Uso en la interfaz integrada 3.3
+
+El historial del cliente usa GET /ordenes/mias y el perfil usa GET /auth/me. Los gráficos administrativos usan las colecciones existentes de productos y órdenes. El contrato mantiene 17 operaciones. El manual Swagger conserva los casos históricos y añade guías para perfil, historial, permisos y expiración; no declara nuevas escrituras manuales sobre MySQL.

@@ -40,4 +40,10 @@ H2 no sustituye la validación final con MySQL. Para la presentación, inicia Do
 
 ## Evidencia de la entrega
 
-El Anexo 2 reúne diez figuras con ejecución Docker y pruebas históricas de Swagger e integración. El Anexo 3 documenta las 17 operaciones y distingue contrato de pruebas obtenidas. El Anexo 4 contiene 23 figuras del uso del sistema. Los resultados de stock y órdenes corresponden al momento de cada captura. Los documentos se entregan junto a los ZIP.
+El Anexo 2 reúne doce figuras con ejecución Docker y pruebas históricas de Swagger e integración. El Anexo 3 documenta las 17 operaciones y distingue contrato de pruebas obtenidas. El Anexo 4 contiene 27 figuras del uso del sistema. Los resultados de stock y órdenes corresponden al momento de cada captura. Los documentos se entregan junto a los ZIP.
+
+## Mejoras de la revisión 3.3
+
+Mis compras valida rol cliente y solicita GET /ordenes/mias. Dashboard agrupa las órdenes y productos ya consultados para crear tres gráficos con Chart.js. No se añaden endpoints ni entidades.
+Checkout bloquea envíos mientras procesa y conserva formulario y carrito al fallar. Si no llega confirmación, revisar Mis compras antes de reenviar; no se implementa idempotencia de servidor.
+Confirmación incorpora confeti transitorio respetando reducción de movimiento e impresión. La prueba nueva del backend valida JWT vencido y reautenticación con permisos para los tres roles. En la integración del 29/11/2026 pasaron 50 pruebas frontend y 8 backend, usando fetch simulado y H2.
