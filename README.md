@@ -34,9 +34,9 @@ El frontend es independiente. Las órdenes son Pendiente y no representan pagos 
 - Frontend: https://github.com/ro25-wq/TechStore-frontend
 - Backend: https://github.com/ro25-wq/TechStore-backend
 
-Documentación local actualizada el 28/11/2026; los documentos modificados después de la publicación deben sincronizarse con GitHub.
+Código 3.3 publicado y verificado en GitHub el 29/11/2026. El paquete final incluye el cierre documental de esa fecha.
 
 ## Revisión integrada 3.3
 
 Mis compras está disponible para clientes. Dashboard incluye gráficos Chart.js para administradores. La compra tiene confirmación con confeti y recuperación del formulario ante fallo; revisar historial antes de reenviar.
-Pruebas del 29/11/2026: 50 frontend y 8 backend correctas. Esta copia local incorpora cambios posteriores a la publicación previa en GitHub y debe sincronizarse. El contrato REST mantiene 17 operaciones.
+Pruebas del 29/11/2026: 50 frontend y 8 backend correctas. El código de esta revisión está publicado y verificado en GitHub. El contrato REST mantiene 17 operaciones.
