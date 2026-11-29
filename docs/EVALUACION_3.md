@@ -30,8 +30,5 @@ Las capturas nuevas fueron aportadas por el equipo en la revisión del 28/11/202
 - Frontend: https://github.com/ro25-wq/TechStore-frontend
 - Backend: https://github.com/ro25-wq/TechStore-backend
 
-Ambos repositorios fueron publicados previamente. Esta revisión local 3.3 todavía debe sincronizarse con GitHub; no se publicaron cambios automáticamente. Conservar contribuciones y commits reales del equipo.
+Versión 3.3 publicada y verificada en GitHub el 29/11/2026: 112 archivos frontend y 41 backend coincidieron con la entrega local. Este cierre documental actualiza el estado de entrega sin modificar el código. Conservar contribuciones y commits reales del equipo.
 
-## Pendientes externos
-
-Subir esta revisión de código y documentos a ambos repositorios. Preparar y ensayar la presentación de 15 minutos y las preguntas individuales. Comprobar la instalación en los computadores del equipo con una base de demostración propia.

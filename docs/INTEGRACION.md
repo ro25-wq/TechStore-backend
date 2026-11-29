@@ -36,7 +36,7 @@ El registro siempre crea clientes. El login verifica BCrypt, entrega JWT y devue
 
 Las pruebas de Spring Boot usan MockMvc con el contexto de seguridad real y H2 en modo MySQL. Cubren permisos, JWT alterado, credenciales, registro sin escalamiento de rol, Swagger, total calculado en servidor, propiedad de órdenes, rechazo por stock, validación de cantidad y CRUD administrativo de productos. Las pruebas de React usan Chrome Headless y solicitudes fetch simuladas para login y operaciones de catálogo.
 
-H2 no sustituye la validación final con MySQL. Para la presentación, inicia Docker y verifica: persistencia al reiniciar, compra con stock suficiente, respuesta 409 sin stock y permisos en los tres roles. Captura las solicitudes y respuestas en DevTools y Swagger y registra el resultado real.
+Las pruebas con H2 no equivalen a comprobar la persistencia y los flujos sobre MySQL. Los reportes distinguen las pruebas aisladas de la evidencia manual disponible.
 
 ## Evidencia de la entrega
 
