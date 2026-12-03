@@ -1,0 +1,14 @@
+VERIFICACION TECHSTORE - 3 DE DICIEMBRE DE 2026
+Backend reorganizado en controllers, services, repositories, entities, config, exceptions y bootstrap.
+
+Frontend: lint y build correctos. 50/50 pruebas Jasmine/Karma aprobadas.
+Cobertura: statements 71.50 %, branches 75.78 %, functions 70.90 %, lines 72.00 %.
+Aviso no bloqueante: bundle JavaScript de 596.70 kB; posible mejora futura de división de carga.
+Backend: Java 17 en Docker. Nueva ejecución de 8 pruebas, 0 fallos, 0 errores y 0 omitidas. H2 en memoria; las escrituras de las pruebas no usan MySQL.
+
+Integración HTTP: 19 comprobaciones correctas, incluidas catálogo, producto existente 200, inexistente 404, Swagger, OpenAPI, usuarios sin token 401, login/perfil de los tres roles, usuarios administrador 200, usuarios vendedor/cliente 403 y consulta de órdenes según rol. El contrato conserva 17 operaciones REST. Frontend responde 200.
+
+MySQL: healthy, 7 tablas. 8 productos, 4 usuarios, 4 órdenes y 4 detalles. Sin productos con categoría inexistente, órdenes con usuario inexistente ni detalles con producto inexistente. Ninguna orden con diferencia entre su total y la suma de sus detalles.
+No se modificaron registros de MySQL para estas verificaciones. Se recrearon contenedores conservando el volumen para restablecer su red interna. Se detuvo temporalmente api-gateway del otro proyecto por conflicto con el puerto 8080.
+
+Pendiente de publicación: subir la reorganización del backend a GitHub; esta verificación no publica código. Las comprobaciones HTTP no equivalen a ejecutar manualmente todos los flujos de compra en la interfaz.
